@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Catálogo educativo de herbolaria mazahua en San Felipe del Progreso, Estado de México.">
+<title>Catálogo Digital de Herbolaria Mazahua</title>
+
+<style>
+:root {
+  --verde:#315b3c;
+  --verde2:#527b50;
+  --verde-claro:#e8f0e5;
+  --crema:#faf7ed;
+  --cafe:#76543b;
+  --texto:#303a30;
+  --blanco:#fff;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:var(--crema);
+  color:var(--texto);
+  line-height:1.6;
+}
+
+header {
+  background:var(--verde);
+  color:white;
+  padding:18px 6%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+nav {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:16px;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:14px;
+}
+
+nav a:hover { color:#e4d4a8; }
+
+.hero {
+  min-height:440px;
+  padding:65px 8%;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+    linear-gradient(90deg,rgba(22,49,30,.9),rgba(22,49,30,.35)),
+    url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+
+.hero-content {
+  max-width:900px;
+  position:relative;
+  z-index:1;
+}
+
+.portada-logo-fondo {
+  position:absolute;
+  z-index:0;
+  inset:3% 5%;
+  width:90%;
+  height:94%;
+  object-fit:contain;
+  object-position:center;
+  opacity:.30;
+  pointer-events:none;
+  filter:drop-shadow(0 4px 18px rgba(0,0,0,.22));
+}
+
+.hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;
+  margin-bottom:18px;
+}
+
+.hero p {
+  font-size:17px;
+  margin-bottom:25px;
+}
+
+.btn {
+  display:inline-block;
+  background:#e5c98e;
+  color:#263c29;
+  padding:12px 22px;
+  border-radius:30px;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  margin:5px;
+}
+
+.btn:hover { background:white; }
+
+.btn-verde {
+  background:var(--verde);
+  color:white;
+}
+
+section { padding:55px 8%; }
+
+.logo-proyecto {
+  background:#fff;
+  text-align:center;
+}
+
+.logo-marco {
+  max-width:900px;
+  min-height:360px;
+  margin:25px auto 0;
+  padding:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,#f4f7ef,#e8f0e5);
+  border:2px solid #d5dfd0;
+  border-radius:20px;
+  box-shadow:0 8px 24px rgba(0,0,0,.08);
+}
+
+.logo-principal {
+  display:block;
+  width:min(100%,680px);
+  max-height:520px;
+  height:auto;
+  object-fit:contain;
+}
+
+.titulo {
+  text-align:center;
+  color:var(--verde);
+  font-family:Georgia,serif;
+  font-size:32px;
+  margin-bottom:15px;
+}
+
+.subtitulo {
+  text-align:center;
+  max-width:800px;
+  margin:0 auto 30px;
+}
+
+.intro {
+  background:white;
+  text-align:center;
+}
+
+.intro>p {
+  max-width:850px;
+  margin:auto;
+}
+
+.tarjetas {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-top:30px;
+}
+
+.tarjeta {
+  background:white;
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 4px 15px rgba(0,0,0,.07);
+  border-bottom:4px solid #8ca77b;
+}
+
+.tarjeta h3 {
+  color:var(--verde);
+  margin-bottom:10px;
+}
+
+.icono {
+  font-size:32px;
+  margin-bottom:10px;
+}
+
+.catalogo { background:#eef2e9; }
+
+.busqueda {
+  display:flex;
+  max-width:700px;
+  margin:25px auto;
+  gap:10px;
+}
+
+.busqueda input {
+  flex:1;
+  min-width:0;
+  padding:14px;
+  border:1px solid #b6c7b1;
+  border-radius:9px;
+  font-size:16px;
+}
+
+.categorias {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:20px 0 30px;
+}
+
+.categoria-btn {
+  border:1px solid var(--verde);
+  color:var(--verde);
+  background:white;
+  border-radius:25px;
+  padding:9px 16px;
+  cursor:pointer;
+}
+
+.categoria-btn.activa,
+.categoria-btn:hover {
+  background:var(--verde);
+  color:white;
+}
+
+.categoria-btn .cantidad {
+  display:inline-block;
+  margin-left:5px;
+  padding:1px 6px;
+  border-radius:12px;
+  background:rgba(49,91,60,.12);
+  font-size:12px;
+}
+
+.categoria-btn.activa .cantidad {
+  background:rgba(255,255,255,.2);
+}
+
+.planta {
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+  min-width:0;
+}
+
+.planta img {
+  display:block;
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  background:#e4eadf;
+}
+
+.planta-contenido { padding:18px; }
+
+.planta h3 {
+  color:var(--verde);
+  margin-bottom:5px;
+}
+
+.cientifico {
+  font-size:14px;
+  color:#626b60;
+}
+
+.idiomas {
+  background:#f1f5ed;
+  padding:12px;
+  margin:12px 0;
+  border-radius:8px;
+  border-left:4px solid #78956b;
+}
+
+.idiomas p {
+  font-size:14px;
+  margin:5px 0;
+}
+
+.idiomas strong { color:var(--verde); }
+
+.etiqueta {
+  display:inline-block;
+  background:var(--verde-claro);
+  color:var(--verde);
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:12px;
+  margin:8px 0;
+}
+
+.detalle-btn {
+  display:block;
+  width:100%;
+  padding:10px;
+  margin-top:12px;
+  background:var(--verde);
+  color:white;
+  border:0;
+  border-radius:7px;
+  cursor:pointer;
+}
+
+.detalle {
+  display:none;
+  background:#f7f8f3;
+  padding:13px;
+  margin-top:12px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+.detalle.visible { display:block; }
+
+.detalle p { margin:7px 0; }
+
+.aviso {
+  background:#fff3d9;
+  border-left:5px solid #c69b48;
+  padding:17px;
+  border-radius:7px;
+  margin-top:25px;
+}
+
+.manuales { background:white; }
+
+.manual-card {
+  background:white;
+  padding:22px;
+  border-radius:12px;
+  border:1px solid #d5dfd0;
+}
+
+.manual-card h3 {
+  color:var(--verde);
+  margin-bottom:8px;
+}
+
+.manual-card a {
+  display:inline-block;
+  margin-top:12px;
+  color:var(--verde);
+  font-weight:bold;
+}
+
+.nosotros {
+  text-align:center;
+  background:var(--verde-claro);
+}
+
+.contacto { background:#f2f5ed; }
+
+.contacto-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+  max-width:1000px;
+  margin:30px auto 0;
+  align-items:start;
+}
+
+.contacto-card {
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  box-shadow:0 4px 15px rgba(0,0,0,.07);
+  min-width:0;
+}
+
+.contacto-card h3 {
+  color:var(--verde);
+  margin-bottom:12px;
+}
+
+.contacto-card p {
+  margin:9px 0;
+  overflow-wrap:anywhere;
+}
+
+.contacto-card a {
+  color:var(--verde);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+
+.formulario-contacto label {
+  display:block;
+  margin:12px 0 5px;
+  font-weight:bold;
+  color:var(--texto);
+}
+
+.formulario-contacto input,
+.formulario-contacto textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #b6c7b1;
+  border-radius:8px;
+  font:inherit;
+  background:#fff;
+}
+
+.formulario-contacto textarea {
+  min-height:125px;
+  resize:vertical;
+}
+
+.nota-formulario {
+  font-size:13px;
+  color:#626b60;
+  margin-top:12px;
+}
+
+#mensajeFormulario {
+  margin-top:12px;
+  color:var(--verde);
+  font-weight:bold;
+}
+
+footer {
+  background:#233c2b;
+  color:white;
+  text-align:center;
+  padding:28px 8%;
+}
+
+footer p {
+  margin:8px 0;
+  font-size:14px;
+}
+
+footer a { color:#e5c98e; }
+
+.sin-resultados {
+  text-align:center;
+  grid-column:1/-1;
+  padding:30px;
+  background:white;
+  border-radius:10px;
+}
+
+@media(max-width:650px) {
+  header {
+    justify-content:center;
+    text-align:center;
+  }
+
+  nav { justify-content:center; }
+
+  .hero { padding:50px 7%; }
+
+  .portada-logo-fondo {
+    inset:5% 2%;
+    width:96%;
+    height:90%;
+    opacity:.25;
+  }
+
+  section { padding:42px 6%; }
+
+  .busqueda { flex-direction:column; }
+
+  .titulo { font-size:27px; }
+
+  .logo-marco {
+    min-height:240px;
+    padding:15px;
+  }
+
+  .logo-principal { max-height:360px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#proyecto">Proyecto</a>
+  <a href="#logo">Nuestro logo</a>
+  <a href="#catalogo">Catálogo</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#manuales">Manuales</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+  <!-- IMAGEN DEL LOGO DE FONDO -->
+  <img class="portada-logo-fondo"
+       src="logo.png"
+       alt=""
+       aria-hidden="true">
+
+  <div class="hero-content">
+    <h1>Catálogo Digital de Herbolaria Mazahua en San Felipe del Progreso</h1>
+
+    <p>
+      Un espacio informativo para conocer, organizar y difundir
+      el conocimiento tradicional relacionado con las plantas
+      medicinales de nuestra región.
+    </p>
+
+    <a href="#catalogo" class="btn">Explorar catálogo</a>
+    <a href="#proyecto" class="btn">Conocer el proyecto</a>
+  </div>
+</section>
+
+<section class="logo-proyecto" id="logo">
+  <h2 class="titulo">Este es nuestro logo</h2>
+  <p class="subtitulo">
+    Nuestro símbolo representa la identidad de este proyecto y la importancia
+    de conservar los conocimientos tradicionales sobre la herbolaria mazahua.
+  </p>
+
+  <div class="logo-marco">
+    <img src="logo.png"
+         alt="Logotipo del Catálogo Digital de Herbolaria Mazahua"
+         class="logo-principal">
+  </div>
+</section>
+
+<section class="intro" id="proyecto">
+  <h2 class="titulo">Nuestra herbolaria, nuestra cultura</h2>
+
+  <p>
+    Este proyecto busca crear una herramienta digital que permita
+    consultar información sobre las plantas medicinales relacionadas
+    con la región de San Felipe del Progreso. Mediante un catálogo
+    organizado se pretende contribuir a la conservación y difusión
+    de los conocimientos tradicionales de la herbolaria mazahua.
+  </p>
+
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <h3>Conocimiento</h3>
+      <p>Consultar información organizada sobre las plantas y sus características.</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Cultura</h3>
+      <p>Reconocer la importancia de los saberes tradicionales de la región.</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Tecnologías</h3>
+      <p>Utilizar herramientas digitales para facilitar la consulta de información.</p>
+    </article>
+  </div>
+</section>
+
+<section class="catalogo" id="catalogo">
+
+  <h2 class="titulo">Catálogo de plantas medicinales</h2>
+
+  <p class="subtitulo">
+    Consulta las fichas registradas en la investigación sobre herbolaria
+    mazahua de La Era, San Felipe del Progreso. Busca por nombre,
+    categoría o palabra relacionada.
+  </p>
+
+  <div class="busqueda">
+    <input type="search" id="buscador"
+      placeholder="Buscar por nombre, categoría o palabra..."
+      aria-label="Buscar plantas">
+    <button class="btn btn-verde" id="botonBuscar">Buscar</button>
+  </div>
+
+  <div class="categorias"></div>
+
+  <p id="contador" class="subtitulo" aria-live="polite"></p>
+
+  <div class="tarjetas" id="listaPlantas"></div>
+
+  <div class="aviso">
+    <strong>Importante:</strong>
+    Esta página documenta usos tradicionales mencionados en una
+    investigación académica. Estos registros no demuestran eficacia
+    médica ni constituyen recomendaciones para consumir o aplicar
+    plantas. La identificación de una especie debe ser confirmada
+    por una persona especialista. Algunas plantas pueden ser tóxicas
+    o causar reacciones adversas.
+  </div>
+</section>
+
+<section class="nosotros" id="nosotros">
+  <h2 class="titulo">Sobre este proyecto</h2>
+
+  <p>
+    El Catálogo Digital de Herbolaria Mazahua en San Felipe del Progreso
+    es un proyecto educativo que integra conocimientos culturales y
+    herramientas tecnológicas para facilitar la consulta de información.
+  </p>
+
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <h3>Elaboración</h3>
+      <p>Proyecto individual.</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Ubicación</h3>
+      <p>San Felipe del Progreso, Estado de México.</p>
+    </article>
+
+    <article class="tarjeta">
+      <h3>Tecnologías</h3>
+      <p>HTML, CSS y JavaScript.</p>
+    </article>
+  </div>
+</section>
+
+<section class="manuales" id="manuales">
+  <h2 class="titulo">Manuales del proyecto</h2>
+
+  <p class="subtitulo">
+    En este apartado puedes consultar los documentos que explican
+    el desarrollo técnico y el funcionamiento del catálogo.
+  </p>
+
+  <div class="tarjetas">
+    <article class="manual-card">
+      <h3> Manual técnico</h3>
+      <p>Documento sobre el desarrollo, estructura y programación del sitio.</p>
+      <a href="MANUAL_TECNICO.htm" target="_blank">Abrir manual técnico</a>
+    </article>
+
+    <article class="manual-card">
+      <h3> Manual de usuario</h3>
+      <p>Documento con instrucciones para navegar y consultar el catálogo.</p>
+      <a href="MANUAL_DE_USUARIO.htm" target="_blank">Abrir manual de usuario</a>
+    </article>
+  </div>
+</section>
+
+<section class="contacto" id="contacto">
+  <h2 class="titulo">Contacto y opinión</h2>
+
+  <p class="subtitulo">
+    Conoce a la creadora de este catálogo y comparte tus comentarios
+    para seguir mejorando este espacio de difusión cultural.
+  </p>
+
+  <div class="contacto-grid">
+
+    <article class="contacto-card">
+      <h3>Contacto de la diseñadora</h3>
+
+      <p><strong>Nombre:</strong> Mishelle Guadalupe Velázquez Sandoval</p>
+
+      <p>
+        <strong>Correo electrónico:</strong><br>
+        <a href="mailto:mishellevelazquez13@gmail.com">
+          mishellevelazquez13@gmail.com
+        </a>
+      </p>
+
+      <p>
+        <strong>Instagram del proyecto:</strong><br>
+        <a href="https://www.instagram.com/herbolaria_mazahua303/"
+           target="_blank" rel="noopener noreferrer">
+          @herbolaria_mazahua303
+        </a>
+      </p>
+    </article>
+
+    <article class="contacto-card">
+      <h3> Comparte una recomendación</h3>
+
+      <form class="formulario-contacto" id="formularioContacto">
+
+        <label for="nombreVisitante">Tu nombre</label>
+        <input type="text" id="nombreVisitante" maxlength="100"
+          required placeholder="Escribe tu nombre">
+
+        <label for="contactoVisitante">
+          Tu correo electrónico o número telefónico (opcional)
+        </label>
+        <input type="text" id="contactoVisitante" maxlength="120"
+          placeholder="¿Cómo podemos contactarte?">
+
+        <label for="recomendacionVisitante">
+          Tu recomendación para la página
+        </label>
+        <textarea id="recomendacionVisitante" maxlength="1500"
+          required placeholder="Escribe aquí tu opinión o sugerencia..."></textarea>
+
+        <button class="btn btn-verde" type="submit">
+          Enviar recomendación
+        </button>
+
+        <p class="nota-formulario">
+          Al enviar, se abrirá la aplicación de correo de tu dispositivo
+          con tu recomendación preparada para enviarse a la diseñadora.
+          No se envía automáticamente ni se almacena en esta página.
+        </p>
+
+        <p id="mensajeFormulario" role="status" aria-live="polite"></p>
+      </form>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Catálogo Digital de Herbolaria Mazahua en San Felipe del Progreso</strong></p>
+  <p>Proyecto educativo y cultural</p>
+
+  <p>
+    Contacto:
+    <a href="mailto:mishellevelazquez13@gmail.com">
+      mishellevelazquez13@gmail.com
+    </a>
+  </p>
+
+  <p>
+    Instagram:
+    <a href="https://www.instagram.com/herbolaria_mazahua303/"
+       target="_blank" rel="noopener noreferrer">
+      @herbolaria_mazahua303
+    </a>
+  </p>
+
+  <p>
+    La información presentada tiene fines educativos y culturales.
+    No sustituye la valoración, diagnóstico o tratamiento de un
+    profesional de la salud.
+  </p>
+
+  <p>Fuente académica principal: Reyes Carcaño, M. (2022), UAEMéx.</p>
+  <p>© 2026 - Catálogo Digital de Herbolaria Mazahua</p>
+</footer>
+
+<script>
+
+// ========================================
+// NOMBRES EN INGLÉS Y MAZAHUA
+// ========================================
+
+const nombresIdiomas = {
+
+"Ajenjo":["Wormwood","Por confirmar"],
+"Altamisa":["Feverfew","Por confirmar"],
+"Árnica":["Mexican arnica","Por confirmar"],
+"Bugambilia":["Bougainvillea","Por confirmar"],
+"Cabello de elote":["Corn silk","Por confirmar"],
+"Capulín":["Mexican wild cherry","Por confirmar"],
+"Carricillo":["Horsetail","Por confirmar"],
+"Chilla":["Chia","Por confirmar"],
+"Ciruela":["Plum","Por confirmar"],
+"Durazno":["Peach","Por confirmar"],
+"Epazote":["Epazote","Por confirmar"],
+"Epazote de perro":["Dog epazote","Por confirmar"],
+"Escobetilla":["Baccharis","Por confirmar"],
+"Estafiate":["Mexican wormwood","Por confirmar"],
+"Flor blanca":["White flower","Por confirmar"],
+"Gigante o eucalipto":["Eucalyptus","Por confirmar"],
+"Gladiola":["Gladiolus","Por confirmar"],
+"Gordolobo":["Mullein","Por confirmar"],
+"Hierba del burro o pexto":["Donkey herb","Por confirmar"],
+"Hierba de pera":["Pear herb","Por confirmar"],
+"Hierba de San Nicolás":["San Nicolas herb","Por confirmar"],
+"Hierba del cáncer":["Cancer bush","Por confirmar"],
+"Hierba del pollo":["Dayflower","Por confirmar"],
+"Hierba golpe":["Pink evening primrose","Por confirmar"],
+"Hierbabuena del monte":["Mountain mint","Por confirmar"],
+"Hierba mora":["Black nightshade","Por confirmar"],
+"Jara o pempfillo":["Willow-leaved ragwort","Por confirmar"],
+"Limón":["Lemon","Por confirmar"],
+"Malvón":["Zonal geranium","Por confirmar"],
+"Manzanilla":["Chamomile","Por confirmar"],
+"Marrubio":["White horehound","Por confirmar"],
+"Milto":["Small-leaved sage","Por confirmar"],
+"N'ramidi":["Unidentified local plant","Por confirmar"],
+"Nopal":["Prickly pear cactus","Por confirmar"],
+"Ortiga":["Nettle","Por confirmar"],
+"Pempa":["Stevia elatior","Por confirmar"],
+"Pirul":["Peruvian pepper tree","Por confirmar"],
+"Raíz del monte o jñi ñeche":["Mountain root","Por confirmar"],
+"Romero":["Rosemary","Por confirmar"],
+"Rosa":["Rose","Por confirmar"],
+"Sábila":["Aloe vera","Por confirmar"]
+
+};
+
+// ========================================
+// BASE DE DATOS DE LAS 40 PLANTAS
+// ========================================
+
+const registros = [
+
+["Ajenjo","Artemisia absinthium L.","Digestivo","La investigación lo relaciona con dolor de estómago, diarrea y cólicos de bebé.","https://rosalandia.com/articulo/varios/ajenjo/images/ajenjo-opt.jpg"],
+
+["Altamisa","Tanacetum parthenium (L.) Sch. Bip.","Muscular","Se registra para dolor de cuerpo y dentro de preparados tradicionales relacionados con el aire.","https://tse4.mm.bing.net/th/id/OIP.3YM-2RfrmQ6wBrp2i0bf1QHaD4?r=0&pid=Api&h=220&P=0S"],
+
+["Árnica","Heterotheca inuloides Cass.","Piel","La investigación registra su uso tradicional para heridas y en prácticas de posparto.","https://tse1.mm.bing.net/th/id/OIP.TEyXIWleakQZq2sW0RtIGQHaE8?r=0&pid=Api&h=220&P=0"],
+
+["Bugambilia","Bougainvillea spectabilis Willd.","Respiratorio","La investigación la registra dentro de los usos tradicionales para la tos.","https://movidatuy.com/wp-content/uploads/2020/11/propiedades-medicinales-y-beneficios-que-ofrece-la-bugambilia-para-mejorar-la-salud-1-768x384.jpg"],
+
+["Cabello de elote","Zea mays subsp. mexicana (Schrad.) Iltis","General","Se registra dentro de los usos tradicionales relacionados con padecimientos de riñón.","https://www.larutadelagarnacha.mx/wp-content/uploads/2023/08/elote-768x401.png"],
+
+["Capulín","Prunus serotina subsp. capuli (Cav.) McVaugh","General","La investigación lo menciona en preparados tradicionales relacionados con el posparto y el aire.","https://oem.com.mx/aderezo/img/25330774/1657180374/BASE_LANDSCAPE/1200/image.webp"],
+
+["Carricillo","Equisetum hyemale L.","General","Se registra dentro de los usos tradicionales relacionados con padecimientos de riñón.","https://http2.mlstatic.com/D_NQ_NP_925271-MLM54030477048_022023-O.webp"],
+
+["Chilla","Salvia hispanica L.","Piel","La investigación registra su uso tradicional para limpieza de ojos. No es una indicación médica.","https://trisabio.com/wp-content/uploads/2024/10/chilca.jpg"],
+
+["Ciruela","Prunus domestica L.","General","Se menciona como parte de preparados tradicionales relacionados con el aire.","https://thumbs.dreamstime.com/b/ciruela-aralia-deja-poliscias-scutellaria-un-jard%C3%ADn-popular-planta-ornamental-y-medicinal-en-indonesia-verde-hojas-de-210847336.jpg?w=992"],
+
+["Durazno","Prunus persica (L.) Batsch","General","Se menciona en preparados tradicionales relacionados con el aire y otros usos culturales.","https://todosobrefrutas.com/wp-content/uploads/2021/04/Hoja-de-durazno-como-Planta-Medicinal-5-300x282.jpg"],
+
+["Epazote","Dysphania ambrosioides (L.) Mosyakin & Clemants","Digestivo","La investigación lo relaciona con dolor de estómago y colitis.","https://media.admagazine.com/photos/620de0c818153088f4f94960/16:9/w_2560%2Cc_limit/epazote%2520.jpg"],
+
+["Epazote de perro","Dysphania graveolens (Willd.) Mosyakin & Clemants","Digestivo","Se registra dentro de preparados tradicionales relacionados con empacho y diarrea.","https://bolcereales.com.ar/wp-content/uploads/2020/11/planta-epazote.jpg"],
+
+["Escobetilla","Baccharis conferta Kunth","General","La investigación la relaciona con dolor de muela y preparados tradicionales para el aire.","https://arsenalterapeutico.com/wp-content/uploads/2017/11/PARTHENIUM_HYSTEROPHORUS-300x224.jpg"],
+
+["Estafiate","Artemisia ludoviciana Nutt","General","Se menciona dentro de preparados tradicionales relacionados con el aire.","https://hierbasmx.com/wp-content/uploads/2022/08/Estafiate-Beneficios-Medicinales--768x432.jpg"],
+
+["Flor blanca","Bidens odorata Cav.","Respiratorio","La investigación la registra dentro de los usos tradicionales para la tos.","https://www.hierbasandinas.com/assets/images/single-product/m_hojas_flor_blanca_a.jpg"],
+
+["Gigante o eucalipto","Eucalyptus globulus Labill.","Respiratorio","Se menciona en preparados tradicionales relacionados con el aire y la tos.","https://3.bp.blogspot.com/-BQp_41jAcso/XBllyvznrfI/AAAAAAAAMTo/g2Qa6xw2ypcWOogrAJHHHBG8A9JVuwAFgCLcBGAs/s1600/Eucalipto.jpg"],
+
+["Gladiola","Gladiolus x hortulanus Bailey","General","La investigación la relaciona con una práctica tradicional para el espanto.","https://www.cuerpomente.com/medio/2023/04/28/gladiolos_f846cf23_882685318_230428142525_1280x720.jpg"],
+
+["Gordolobo","Gnaphalium oxyphyllum DC.","Respiratorio","La investigación lo registra dentro de los usos tradicionales para la tos.","https://tse2.mm.bing.net/th/id/OIP.PUoHYmliOQk8vjAE3lcXXAHaFy?r=0&pid=Api&h=220&P=0"],
+
+["Hierba del burro o pexto","Fleischmannia pycnocephala (Less.) R. M. King & H. Rob.","Digestivo","La tesis la destaca por su relevancia local y la relaciona con dolor de estómago, diarrea, empacho y aire.","https://i.ytimg.com/vi/QgdksqecSrE/maxresdefault.jpg"],
+
+["Hierba de pera","Lopezia racemosa Cav.","Digestivo","Se menciona en preparados tradicionales relacionados con empacho.","https://4.bp.blogspot.com/-KTPsNN2ITgM/UQHN4VArevI/AAAAAAAAA8E/NnC9HMvDTzE/s00/enero-2009-0541.jpg"],
+
+["Hierba de San Nicolás","Piqueria trinervia Cav.","General","La investigación la registra dentro de los usos tradicionales relacionados con diabetes. Esto no significa que la trate.","https://inaturalist-open-data.s3.amazonaws.com/photos/51267043/medium.jpeg"],
+
+["Hierba del cáncer","Cuphea aequipetala Cav.","Piel","La investigación la registra en usos tradicionales para heridas y en prácticas de posparto.","https://4.bp.blogspot.com/-5AjUWdyEdSA/Tokoxnm0oqI/AAAAAAAAAiY/Pk5DJ8HDkjA/s1600/Yerba+del+pollo+%2528Alternanthera+pungens%2529.JPG"],
+
+["Hierba del pollo","Commelina tuberosa L.","General","Se menciona en el registro tradicional relacionado con piedras en los riñones.","https://www.picturethisai.com/wiki-image/1080/154031713553481732.jpeg"],
+
+["Hierba golpe","Oenothera rosea L'Hér. ex Aiton","Piel","La investigación la registra dentro de los usos tradicionales para golpes.","https://as2.ftcdn.net/v2/jpg/04/67/19/51/1000_F_467195161_bzv2fU7iZQzxnFAdXRAVbEZ5UsHBJMXR.jpg"],
+
+["Hierbabuena del monte","Didymaea mexicana Hook. f.","General","Se menciona en preparados tradicionales relacionados con el aire.","https://services.meteored.com/img/article/pequenos-tesoros-chilenos-5-plantas-nativas-para-cultivar-en-maceta-y-aprovechar-para-tu-bienestar-1755634382042_1024.jpeg"],
+
+["Hierba mora","Solanum nigrescens Mart. & Gal.","General","La investigación la registra dentro de los usos tradicionales relacionados con calenturas.","https://www.lifeder.com/wp-content/uploads/2019/05/hierba-mora.jpg"],
+
+["Jara o pempfillo","Senecio salignus DC.","Muscular","La investigación la relaciona con dolor de articulaciones y preparados tradicionales de posparto.","https://tse1.mm.bing.net/th/id/OIP.PZAGvkCdviKBqb2KYLxFlgHaHa?r=0&pid=Api&h=220&P=0"],
+
+["Limón","Citrus limon (L.) Osbeck","General","Se registra dentro de los usos tradicionales relacionados con calenturas y disentería.","https://tse4.mm.bing.net/th/id/OIP.MDjbbWQ8M_MvpUWuF9byKwHaHW?r=0&pid=Api&h=220&P=0"],
+
+["Malvón","Pelargonium zonale (L.) L'Hér.","General","Se menciona en preparados tradicionales relacionados con el aire.","https://tse4.mm.bing.net/th/id/OIP.qGqGcH4cK0f_yvIyR_1-rQAAAA?r=0&pid=Api&h=220&P=0"],
+
+["Manzanilla","Matricaria recutita L.","Digestivo","La investigación la relaciona con disentería y con prácticas tradicionales para los ojos.","https://bolcereales.com.ar/wp-content/uploads/2020/11/Manzanilla-5.jpg"],
+
+["Marrubio","Marrubium vulgare L.","Digestivo","Se registra dentro de los usos tradicionales relacionados con dolor de estómago y empacho.","https://hierbasmx.com/wp-content/uploads/2022/09/Marrubio-Medicinal-.jpg"],
+
+["Milto","Salvia microphylla Kunth","Digestivo","Se menciona en preparados tradicionales relacionados con empacho.","https://www.cuerpomente.com/medio/2023/04/19/mirto-myrtus-communis_721e729b_230419122735_1280x720.jpg"],
+
+["N'ramidi","Sin identificar","General","La investigación registra el nombre local y su participación en preparados tradicionales relacionados con el aire. La especie no fue identificada.","https://tse2.mm.bing.net/th/id/OIP.k5_oSlCyVie6RYVAn8FfvgHaEK?r=0&pid=Api&h=220&P=0"],
+
+["Nopal","Cactus opuntia L.","General","La investigación lo registra dentro de los usos tradicionales relacionados con diabetes. La identificación botánica debe revisarse.","https://tse2.mm.bing.net/th/id/OIP.I6i4ZTOt6DR5UvNdrQ3_hAHaD5?r=0&pid=Api&h=220&P=0"],
+
+["Ortiga","Urtica dioica var. angustifolia Wimm. & Grab","Muscular","La investigación registra esta especie en el inventario local; el uso para dolor muscular aparece en la comunidad de comparación, no debe atribuirse automáticamente a La Era.","https://tse3.mm.bing.net/th/id/OIP.v1XKdZ0tOoQUWXEzy53G7gHaE8?r=0&pid=Api&h=220&P=0"],
+
+["Pempa","Stevia elatior var. dissoluta (Schltdl.) B.L. Rob","General","La investigación la incluye en el inventario de plantas medicinales; no se detalla aquí un padecimiento específico.","https://www.jardineriaon.com/wp-content/uploads/2025/06/plantas-medicinales-0.jpg"],
+
+["Pirul","Schinus molle L.","General","Se menciona en preparados tradicionales relacionados con el aire.","https://www.eluniversal.com.mx/resizer/v2/MH4YQUTJEFAJXCCKCLYPJW2JIY.jpg?auth=c4a6724d46cccc523a147ac7e0c9c419243a426190e376bf76f2dc4d212f8a52&smart=true&height=666"],
+
+["Raíz del monte o jñi ñeche","Acourtia turbinata (Lex.) DC.","General","Se registra con el nombre local jñi ñeche y en usos tradicionales descritos en la investigación.","https://renaturalizacionurbanacanaria.com/wp-content/uploads/2025/12/71_T2_IMAGEN_A_resized.png"],
+
+["Romero","Salvia rosmarinus Schleid.","General","Se menciona en preparados tradicionales relacionados con el aire.","https://cdn0.ecologiaverde.com/es/posts/3/9/2/propiedades_del_romero_para_que_sirve_y_como_prepararlo_3293_orig.jpg"],
+
+["Rosa","Rosa chinensis Jacq.","Piel","La investigación registra la rosa en usos tradicionales relacionados con varicela y lagañas; no son recomendaciones de aplicación.","https://jardineriapractica.com/wp-content/uploads/2022/06/Rosa-de-castilla.png"],
+
+["Sábila","Aloe vera (L.) Burm. f.","Piel","La investigación la relaciona con golpes, raspones, quemaduras y heridas.","https://parqueitarar.com/sites/default/files/sabila-foto-semanal.jpg"]
+
+];
+
+// ========================================
+// CONFIGURACIÓN DEL CATÁLOGO
+// ========================================
+
+const lista = document.getElementById("listaPlantas");
+const buscador = document.getElementById("buscador");
+const contador = document.getElementById("contador");
+const contenedorCategorias = document.querySelector(".categorias");
+
+let categoriaActual = "Todas";
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, caracter => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[caracter]);
+}
+
+function normalizar(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es");
+}
+
+// ========================================
+// CATEGORÍAS
+// ========================================
+
+const nombresCategorias = {
+  Digestivo:"Digestivas",
+  Respiratorio:"Respiratorias",
+  Muscular:"Dolores musculares",
+  Piel:"Piel y heridas",
+  General:"Uso tradicional general"
+};
+
+function crearCategorias() {
+
+  const categorias = [...new Set(
+    registros.map(planta => planta[2])
+  )].sort((a,b) => a.localeCompare(b,"es"));
+
+  contenedorCategorias.innerHTML = "";
+
+  const botonTodas = document.createElement("button");
+
+  botonTodas.type = "button";
+  botonTodas.className = "categoria-btn activa";
+  botonTodas.dataset.categoria = "Todas";
+
+  botonTodas.innerHTML =
+    `Todas <span class="cantidad">${registros.length}</span>`;
+
+  contenedorCategorias.appendChild(botonTodas);
+
+  categorias.forEach(categoria => {
+
+    const cantidad = registros.filter(
+      planta => planta[2] === categoria
+    ).length;
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "categoria-btn";
+    boton.dataset.categoria = categoria;
+
+    boton.innerHTML =
+      `${escapar(nombresCategorias[categoria] || categoria)}
+      <span class="cantidad">${cantidad}</span>`;
+
+    contenedorCategorias.appendChild(boton);
+  });
+}
+
+// ========================================
+// CREACIÓN DE LAS FICHAS DE PLANTAS
+// ========================================
+
+function crearFicha(planta, indice) {
+
+  const [
+    nombre,
+    cientifico,
+    categoria,
+    uso,
+    imagen
+  ] = planta;
+
+  // OBTENER NOMBRES EN LOS TRES IDIOMAS
+
+  const idiomas = nombresIdiomas[nombre] ||
+    ["Por confirmar", "Por confirmar"];
+
+  const nombreIngles = idiomas[0];
+  const nombreMazahua = idiomas[1];
+
+  const articulo = document.createElement("article");
+  articulo.className = "planta";
+
+  // APARTADO PARA COLOCAR LA FOTOGRAFÍA
+
+  const img = document.createElement("img");
+
+  img.src = imagen;
+  img.alt = `Fotografía de ${nombre}`;
+  img.loading = "lazy";
+
+  img.onerror = function() {
+    this.onerror = null;
+    this.src = "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+          <rect width="800" height="420" fill="#e8f0e5"/>
+          <path d="M400 350V115" stroke="#315b3c" stroke-width="15" fill="none"/>
+          <path d="M400 230C205 230 190 65 375 92c105 15 125 100 25 138Z" fill="#6e9b65"/>
+          <path d="M400 290c180-5 215-145 55-145-90 0-120 80-55 145Z" fill="#8eae72"/>
+          <text x="400" y="380" text-anchor="middle" font-family="Arial" font-size="25" fill="#315b3c">Fotografía de ${escapar(nombre)}</text>
+        </svg>
+      `);
+  };
+
+  articulo.appendChild(img);
+
+  const contenido = document.createElement("div");
+  contenido.className = "planta-contenido";
+
+  const titulo = document.createElement("h3");
+  titulo.textContent = `${indice + 1}. ${nombre}`;
+
+  const nombreCientifico = document.createElement("p");
+  nombreCientifico.className = "cientifico";
+  nombreCientifico.textContent = cientifico;
+
+  // APARTADO DE IDIOMAS VISIBLE EN CADA PLANTA
+
+  const idiomasDiv = document.createElement("div");
+  idiomasDiv.className = "idiomas";
+
+  idiomasDiv.innerHTML = `
+    <p><strong>🇲🇽 Español:</strong> ${escapar(nombre)}</p>
+    <p><strong>🇺🇸 English:</strong> ${escapar(nombreIngles)}</p>
+    <p><strong> Mazahua (Jñatrjo):</strong> ${escapar(nombreMazahua)}</p>
+  `;
+
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "etiqueta";
+  etiqueta.textContent =
+    nombresCategorias[categoria] || categoria;
+
+  const descripcion = document.createElement("p");
+
+  descripcion.textContent =
+    "Registro incluido en la investigación académica sobre herbolaria mazahua.";
+
+  const boton = document.createElement("button");
+
+  boton.type = "button";
+  boton.className = "detalle-btn";
+  boton.textContent = "Ver ficha completa";
+  boton.setAttribute("aria-expanded","false");
+
+  const detalle = document.createElement("div");
+  detalle.className = "detalle";
+
+  const campos = [
+
+    ["Número de ficha",String(indice + 1)],
+
+    ["Nombre común en español",nombre],
+
+    ["Nombre en inglés",nombreIngles],
+
+    ["Nombre en mazahua (Jñatrjo)",nombreMazahua],
+
+    ["Nombre científico",cientifico],
+
+    ["Categoría",nombresCategorias[categoria] || categoria],
+
+    ["Descripción",
+    "Planta registrada en el inventario de herbolaria de la investigación académica consultada."],
+
+    ["Lugar donde se encuentra",
+    "La Era, municipio de San Felipe del Progreso, Estado de México. La investigación también estudia otra comunidad; este registro corresponde al inventario de La Era."],
+
+    ["Parte utilizada",
+    "La tabla de identificación consultada no especifica una parte para esta ficha. Se requiere corroborar con la fuente completa o con conocimiento local documentado."],
+
+    ["Uso tradicional documentado",uso],
+
+    ["Forma de preparación",
+    "La fuente de identificación consultada no permite establecer una preparación específica para esta ficha. No se debe inferir ni utilizar como instrucción de consumo."],
+
+    ["Precauciones",
+    "No consumir ni aplicar basándose únicamente en esta ficha. La identificación de plantas puede ser difícil y algunas especies pueden ser tóxicas, causar alergias o interactuar con medicamentos. Consultar a personal de salud."],
+
+    ["Fuente",
+    "Reyes Carcaño, M. (2022). Paisaje biocultural: conocimiento ambiental femenino y herbolaria mazahua. Universidad Autónoma del Estado de México. Tablas 1, 3 y 4."]
+
+  ];
+
+  campos.forEach(([etiquetaCampo,valor]) => {
+
+    const p = document.createElement("p");
+
+    const strong = document.createElement("strong");
+
+    strong.textContent = etiquetaCampo + ": ";
+
+    p.appendChild(strong);
+
+    p.appendChild(document.createTextNode(valor));
+
+    detalle.appendChild(p);
+  });
+
+  boton.addEventListener("click",() => {
+
+    const abierto = detalle.classList.toggle("visible");
+
+    boton.textContent =
+      abierto ? "Cerrar ficha" : "Ver ficha completa";
+
+    boton.setAttribute("aria-expanded",String(abierto));
+  });
+
+  contenido.append(
+    titulo,
+    nombreCientifico,
+    idiomasDiv,
+    etiqueta,
+    descripcion,
+    boton,
+    detalle
+  );
+
+  articulo.appendChild(contenido);
+
+  return articulo;
+}
+
+// ========================================
+// BUSCADOR Y FILTROS
+// ========================================
+
+function mostrarPlantas() {
+
+  const texto = normalizar(buscador.value.trim());
+
+  const resultados = registros
+    .map((planta, indice) => ({planta, indice}))
+    .filter(({planta}) => {
+
+      const idiomas = nombresIdiomas[planta[0]] || [];
+
+      const contenidoBusqueda = [
+        ...planta,
+        ...idiomas
+      ].join(" ");
+
+      const coincideTexto =
+        normalizar(contenidoBusqueda).includes(texto);
+
+      const coincideCategoria =
+        categoriaActual === "Todas" ||
+        planta[2] === categoriaActual;
+
+      return coincideTexto && coincideCategoria;
+    });
+
+  lista.replaceChildren();
+
+  contador.textContent =
+    `Se muestran ${resultados.length} de ${registros.length} fichas registradas.`;
+
+  if (resultados.length === 0) {
+
+    const mensaje = document.createElement("div");
+
+    mensaje.className = "sin-resultados";
+
+    mensaje.textContent =
+      "No se encontraron plantas con esa búsqueda. Prueba con otro nombre o categoría.";
+
+    lista.appendChild(mensaje);
+
+    return;
+  }
+
+  resultados.forEach(({planta, indice}) => {
+    lista.appendChild(crearFicha(planta, indice));
+  });
+}
+
+document.getElementById("botonBuscar")
+  .addEventListener("click", mostrarPlantas);
+
+buscador.addEventListener("input", mostrarPlantas);
+
+contenedorCategorias.addEventListener("click", evento => {
+
+  const boton = evento.target.closest(".categoria-btn");
+
+  if (!boton) return;
+
+  contenedorCategorias
+    .querySelectorAll(".categoria-btn")
+    .forEach(b => b.classList.remove("activa"));
+
+  boton.classList.add("activa");
+
+  categoriaActual = boton.dataset.categoria;
+
+  mostrarPlantas();
+});
+
+// ========================================
+// FORMULARIO DE CONTACTO
+// ========================================
+
+const formularioContacto = document.getElementById("formularioContacto");
+
+formularioContacto.addEventListener("submit", evento => {
+
+  evento.preventDefault();
+
+  const nombre =
+    document.getElementById("nombreVisitante").value.trim();
+
+  const contacto =
+    document.getElementById("contactoVisitante").value.trim();
+
+  const recomendacion =
+    document.getElementById("recomendacionVisitante").value.trim();
+
+  if (!nombre || !recomendacion) return;
+
+  const asunto = encodeURIComponent(
+    "Recomendación para el Catálogo Digital de Herbolaria Mazahua"
+  );
+
+  const cuerpo = encodeURIComponent(
+    `Nombre: ${nombre}\nCorreo o teléfono: ${contacto || "No proporcionado"}\n\nRecomendación:\n${recomendacion}`
+  );
+
+  document.getElementById("mensajeFormulario").textContent =
+    "Se abrirá tu aplicación de correo para que puedas revisar y enviar tu recomendación.";
+
+  window.location.href =
+    `mailto:mishellevelazquez13@gmail.com?subject=${asunto}&body=${cuerpo}`;
+});
+
+// ========================================
+// INICIALIZACIÓN
+// ========================================
+
+crearCategorias();
+mostrarPlantas();
+
+</script>
+
+</body>
+</html>
